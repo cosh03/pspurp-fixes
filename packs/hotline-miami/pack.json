@@ -1,0 +1,25 @@
+{
+ "id": "hotline-miami",
+ "version": 1,
+ "format": 1,
+ "engine": "gamemaker",
+ "game": "Hotline Miami",
+ "game_version": "Steam, Windows (HotlineMiami_Original.exe)",
+ "author": "Dennaton Games",
+ "page": "https://store.steampowered.com/app/219150/",
+ "does": "Controls for the PSP's buttons, and their names in the game's hints.",
+ "files": [
+  {
+   "name": "HotlineMiami_Original.exe",
+   "size": 20656136,
+   "sha256": "7ab75c3a72245cda4e0a09cba6296622391408c1c623770e528afd3a73514f48"
+  }
+ ],
+ "names": [
+  "HotlineMiami_Original.exe"
+ ],
+ "game_files": {
+  "controls.txt": "controls.txt",
+  "texts.txt": "texts.txt"
+ }
+}

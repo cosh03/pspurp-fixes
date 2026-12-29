@@ -1,0 +1,186 @@
+{
+ "id": "scarlet-prism",
+ "version": 1,
+ "format": 1,
+ "engine": "godot",
+ "game": "SCARLET PRISM",
+ "game_version": "1.2 (Linux)",
+ "author": "TheJohnyFeeD",
+ "page": "https://thejohnyfeed.itch.io/scarlet-prism",
+ "does": "Bullets rebuilt for the PSP, aiming with the buttons, no online scoreboard.",
+ "needed": true,
+ "files": [
+  {
+   "name": "ScarletPrism.pck",
+   "size": 17895504,
+   "sha256": "7eb45e26800ce072239f9789b6803449669981972183e393874db5e51201cf99"
+  }
+ ],
+ "names": [
+  "ScarletPrism.pck"
+ ],
+ "project": [
+  {
+   "do": "remove",
+   "path": "bin",
+   "why": "the author's C++ library with the bullets, built for PCs only"
+  },
+  {
+   "do": "remove",
+   "path": "addons/godot_firebase_lite",
+   "why": "client of the online scoreboard"
+  },
+  {
+   "do": "remove",
+   "path": "debug",
+   "why": "the author's test scenes, not reachable in the game"
+  },
+  {
+   "do": "edit",
+   "path": "player/player.gd",
+   "line": "a5a65b9e9a969cddef4737137ae3962a2c574b60b703b1be29d7ffbe4ed3d0b0",
+   "find": "false",
+   "with": "true",
+   "why": "aim with the buttons from the start, there is no mouse"
+  },
+  {
+   "do": "edit",
+   "path": "main/input_device_detector.gd",
+   "line": "fc0437eed8eafee89e3b353e0bb2daccc88f7a48b014c9fded4fffd0b3f4239d",
+   "find": "KEYBOARD_MOUSE",
+   "with": "GAMEPAD",
+   "why": "no mouse cursor before the first button"
+  },
+  {
+   "do": "edit",
+   "path": "main/main.gd",
+   "line": "bcec7c18184219d5930b4c4cfafdf0c1991762386d0ff66b58ca683717746fb9",
+   "text": null,
+   "why": "switches off 3D drawing: missing in the player, stops the function at every start"
+  },
+  {
+   "do": "edit",
+   "path": "main/main.gd",
+   "line": "473d367b9c75ae03523b51db4ffe77813f049784b71015e3c17dde38b79d2f90",
+   "text": null,
+   "why": "same"
+  },
+  {
+   "do": "edit",
+   "path": "main/main.gd",
+   "line": "d145e49bdb0d30236dcf16d1e60bf60cf094e902ccef2f6fec1f1020fa234823",
+   "text": null,
+   "why": "same"
+  },
+  {
+   "do": "edit",
+   "path": "fx/shadow_viewport_handler.gd",
+   "line": "09141d40aa493f8570e271f0bf4f41b90a20d982c892c8afd0b4e3117b1ac522",
+   "text": null,
+   "why": "same"
+  },
+  {
+   "do": "edit",
+   "path": "audio/bgm.gd",
+   "line": "6fa633da39d2b812ada6497a2d73deb98399691fa8547f4a3985ba7da4ed6835",
+   "text": "\t\tvolume_db = linear_to_db(maxf(value, 0.0001))",
+   "why": "volume_linear is missing in the player: no music fades"
+  },
+  {
+   "do": "edit",
+   "path": "network/score_data.gd",
+   "line": "26c77cadaaede38275f3863fc40cbcdf1bd85ecca7edf2250fc3ec45543ba192",
+   "find": "Time.get_datetime_string_from_unix_time(0)",
+   "with": "\"1970-01-01T00:00:00\"",
+   "why": "missing in the player: the game over screen would not come"
+  },
+  {
+   "do": "edit",
+   "path": "project.godot",
+   "line": "0dace8532961561a12525ec96ac83ecd5a2c118f8bd37bfde54fe03f08079039",
+   "text": null,
+   "why": "the scoreboard client is gone"
+  },
+  {
+   "do": "edit",
+   "path": "settings/settings_manager.gd",
+   "line": "ee8183172359ba1dfd7afbe8fa615700e18232668af3440170e15b3165fec4e7",
+   "find": "true",
+   "with": "false",
+   "why": "lightest visuals as the start value; the settings menu still changes it"
+  },
+  {
+   "do": "edit",
+   "path": "settings/settings_manager.gd",
+   "line": "a77f197630ae682b7585871f6322f742dce21b9ea23a62494a955ff29b5f3cd7",
+   "find": "false",
+   "with": "true",
+   "why": "same"
+  },
+  {
+   "do": "edit",
+   "path": "settings/settings_manager.gd",
+   "line": "d0153734f8d225b2cc2c050bf44e737f0ad787683c0b91b512ed4a7c0bb04f7b",
+   "find": "false",
+   "with": "true",
+   "why": "same"
+  },
+  {
+   "do": "edit",
+   "path": "settings/settings_manager.gd",
+   "line": "6e4dfa917ac08c992975fed4a69f4996190cbf1db0a97763649f8afe5596189d",
+   "find": "true",
+   "with": "false",
+   "why": "same"
+  },
+  {
+   "do": "edit",
+   "path": "save/save_manager.gd",
+   "line": "bbdbbb0cb81ff118997ca97681a8692aa369aa8cdb61e6ee7a6ace1f54c0e4b0",
+   "find": "\"\"",
+   "with": "\"PLAYER\"",
+   "why": "the game does not start without a name; it can still be changed"
+  },
+  {
+   "do": "gamepad_only",
+   "why": "the player gives the PSP's buttons to what is left, so the D-pad moves and does not shoot too, and the game always sees a gamepad"
+  },
+  {
+   "do": "drop_calls",
+   "names": [
+    "reset_physics_interpolation",
+    "update_configuration_warnings"
+   ],
+   "why": "the player lacks these, and a missing function ends the function that calls it; both do nothing there"
+  },
+  {
+   "do": "retype",
+   "classes": {
+    "BulletManager": {
+     "base": "Node",
+     "script": "res://bullet/psp/bullet_manager.gd"
+    },
+    "BulletSkin": {
+     "base": "Resource",
+     "script": "res://bullet/psp/bullet_skin.gd"
+    }
+   },
+   "why": "scenes and resources name the library's classes as built-in types; they now point to the scripts"
+  },
+  {
+   "do": "add",
+   "from": "project",
+   "replace": [
+    "network/leaderboard_service.gd"
+   ],
+   "why": "the library's bullet classes written anew in GDScript; an offline scoreboard with the same functions"
+  }
+ ],
+ "lua": [
+  {
+   "script": "bullet/psp/bullet_manager.gd",
+   "from": "lua/bullet_manager_hot.lua",
+   "why": "the bullet loop once more in Lua, for speed; without it the game runs too, slower"
+  }
+ ]
+}

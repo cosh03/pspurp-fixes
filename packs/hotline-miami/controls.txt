@@ -1,0 +1,105 @@
+# Hotline Miami on the PSP. The game runs in its own controller mode (the file "xbox" beside it).
+# Walk: stick at any angle, d-pad eight ways. You look where you walk; standing still you keep looking there.
+# "stick walk" instead of "stick free": the stick walks eight ways as well.
+stick free
+walk player objPlayerMouse objPlayerShieldMouse objPlayerBiker objPlayerMouseHouse objPlayerBikerHouse objPigButcher
+walk speed myxspeed myyspeed myspeed
+walk step 0.5
+walk diagonal 2
+walk view objPlayerHospital
+walk view_step 0.25
+walk view_top 2.25
+aim follow
+up move_up
+down move_down
+left move_left
+right move_right
+# The switch: action or classic (the first layout: R attacks, Cross picks up). It also sets the button names in the hints (texts.txt).
+layout action
+
+for action
+# Lock on: R, held: aim at the nearest enemy you can hit while you walk any way. Triangle: the next one.
+r lock
+triangle lock_next
+# Shoot or hit: Cross. Pick up / throw: Circle (locked: at the target).
+cross pad_rt
+circle pad_lt
+# Finish a man on the floor: stand on him and press once
+square pad_a
+# Look around: L, held: you stand, stick (any angle) or d-pad turn the look. With R held as well you walk and the view reaches further to the target.
+l pad_l look
+
+for classic
+# Lock on: L, held. Circle: the next one.
+l lock
+circle lock_next
+# Attack: R. Pick up / throw: Cross (locked: at the target).
+r pad_rt
+cross pad_lt
+# Finish a man on the floor: stand on him and press once
+square pad_a
+# Look further, while held
+triangle pad_l look
+
+for all
+# Pause
+start pad_back
+# Select + L: a picture for a bug report
+select none
+
+# The lock: the same people as the game's own one. Bullets go through glass, thin walls and furniture.
+lock player objPlayerMouse objPlayerShieldMouse objPlayerBiker
+lock enemies objEnemy objEnemyIdle objEHideM16 objBoss objPanther objMiscEnemy
+# Harmless ones the way on waits for: after the enemies, while alive; only a bullet kills them
+lock others objFatmanEating objFatmanTelephone objFatmanShit
+lock dead Die
+lock walls objSolid objDoorV objDoorV2 objDoorH2 objGate?
+lock glass objShootThrough
+lock doors objDoorV objDoorV2 objDoorH2
+lock guns M16 Shotgun DoubleBarrel Silencer Uzi MP5 Scorpion Magnum
+lock ammo ammo
+lock range 320
+# The view goes along with a target that leaves the picture, to keep it this many pixels inside; 0: off
+lock camera 24
+lock reach 30
+lock variable enemy
+
+# Finishing a man: every blow comes by itself; what is pressed meanwhile starts nothing afterwards
+when objPBluntKill objPBrickKill objEnemyBash objPBodyguardBash objPHoboBash objPHoboBlunt objMCChopKill
+repeat pad_rt
+cross none
+circle none
+square none
+
+# Dead: restart. What is pressed meanwhile does nothing in the new try
+when objPlayerDead objPlayerBombDead
+start pad_start r
+cross none
+circle none
+square none
+
+# Talks, endings, credits: Cross or Start goes on. After the two blocks above: the last block that counts wins
+when objPhoneConversation objFinalDialogue objFinalDialogue2 objBikeEnding objBandCredits objCredits
+cross pad_a
+start pad_start
+
+# Menus: stick or d-pad, Cross or Start
+when objTitle objPause objMaskMenu objLevelSelect objFinalDialogue
+when objShowControls objPuzzle objScoreDetails objScoreStats objMaskUnlock objWeaponUnlock
+stick pad
+up move_up
+down move_down
+left move_left
+right move_right
+cross pad_a
+circle none
+square none
+triangle none
+start pad_start
+select none
+l none
+r none
+
+# Menus one can leave: Circle
+when objPause objLevelSelect objShowControls objPuzzle
+circle pad_back

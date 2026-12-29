@@ -1,0 +1,65 @@
+# The hints of each layout: "for <layout>", the switch is in controls.txt
+for action
+Press the right trigger|Press the Cross button
+To do this you press the|Stand on him and press the
+[A] button. You got it? |Square button. You got it?
+Right trigger to punch!|Cross button to punch!
+[A] button to finish!|Square button to finish!
+Press the left trigger|Press the Circle button
+trigger to swing it!|Cross button to swing it!
+Left trigger to pick up!|Circle button to pick up!
+Right trigger to swing it!|Cross button to swing it!
+Just press the left trigger,|Just press the Circle button,
+Use the left button to look |Hold down L to look around
+Left trigger to grab!|Circle button to grab!
+Press the left button to look!|Hold L to look around!
+Right trigger to shoot! Press|Cross button to shoot! Hold
+trigger.|Circle button.
+[LEFT TRIGGER] TO TAKE WEAPON|[CIRCLE] TO TAKE WEAPON
+[LEFT TRIGGER] TO THROW WEAPON|[CIRCLE] TO THROW WEAPON
+[LEFT BUTTON] TO AIM|[L] TO AIM
+Left/Right Trigger|Circle or Cross
+Right Trigger|Cross
+Left Trigger|Circle
+A Button|Square (talks: Cross)
+Left Button|Hold L (R: lock on)
+You can press the right thumb|You can hold the R button
+the right stick to lock on!|the R button to lock on!
+for classic
+Press the right trigger|Press the R button
+To do this you press the|Stand on him and press the
+[A] button. You got it? |Square button. You got it?
+Right trigger to punch!|R button to punch!
+[A] button to finish!|Square button to finish!
+Press the left trigger|Press the Cross button
+trigger to swing it!|R button to swing it!
+Left trigger to pick up!|Cross button to pick up!
+Right trigger to swing it!|R button to swing it!
+Just press the left trigger,|Just press the Cross button,
+Use the left button to look |Hold down Triangle to look
+Left trigger to grab!|Cross button to grab!
+Press the left button to look!|Hold Triangle to look!
+Right trigger to shoot! Press|R button to shoot! Hold
+trigger.|Cross button.
+[LEFT TRIGGER] TO TAKE WEAPON|[CROSS] TO TAKE WEAPON
+[LEFT TRIGGER] TO THROW WEAPON|[CROSS] TO THROW WEAPON
+[LEFT BUTTON] TO AIM|[TRIANGLE] TO AIM
+Left/Right Trigger|Cross or R
+Right Trigger|R
+Left Trigger|Cross
+A Button|Square (talks: Cross)
+Left Button|Hold Triangle (L: lock on)
+You can press the right thumb|You can hold the L button
+the right stick to lock on!|the L button to lock on!
+for all
+# Button names of the PSP in the game's hints: <the game's text>|<shown instead>
+the analog thumbsticks.|the stick or the d-pad.
+Then you press the right|Then you press the
+stick to lock on to enemies.|to lock on to enemies.
+Just make sure to place your|A thick, closed crosshair
+crosshair close to them first!|means you can hit them now!
+By pressing your left|By pressing the
+[A] FOR GROUND KILLS|[SQUARE] FOR GROUND KILLS
+R TO RESTART!|START TO RESTART!
+Left Thumbstick|Stick or D-Pad
+Hold Start|Hold Cross
